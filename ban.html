@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Telegram Report</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;padding:20px;
+ background:radial-gradient(circle at top,#35105d,#090711 70%);
+ color:white;font-family:Arial;
+ display:flex;align-items:center;justify-content:center
+}
+.panel{
+ width:100%;max-width:420px;padding:25px;
+ background:#15111f;border:1px solid #7134a5;
+ border-radius:20px;box-shadow:0 0 30px #8b35cf33
+}
+h2{text-align:center;color:#c78aff}
+p{text-align:center;color:#aaa;font-size:13px}
+label{display:block;margin:20px 0 8px;color:#d8b7ff}
+input{
+ width:100%;padding:14px;border-radius:9px;
+ border:1px solid #49315e;background:#0c0913;
+ color:white;outline:none;font-size:15px
+}
+input:focus{border-color:#b45cff}
+button{
+ width:100%;padding:15px;margin-top:22px;
+ background:linear-gradient(90deg,#7628c9,#b04bfa);
+ border:1px solid #d4a3ff;border-radius:10px;
+ color:white;font-weight:bold;font-size:15px;
+ cursor:pointer;transition:.2s
+}
+button:active{transform:scale(.97)}
+button:hover{box-shadow:0 0 20px #a64aff88}
+.footer{text-align:center;color:#777;font-size:11px;margin-top:20px}
+</style>
+</head>
+<body>
+<div class="panel">
+<h2>✦ TELEGRAM REPORT</h2>
+<p>DGXEONHOZOOMD</p>
+
+<form id="reportForm">
+<label>Username Telegram</label>
+<input id="username" placeholder="@username" required>
+<button type="submit">✉ KIRIM REPORT</button>
+</form>
+
+<div class="footer">TELEGRAM REPORT PANEL</div>
+</div>
+
+<script>
+document.getElementById("reportForm").addEventListener("submit",e=>{
+ e.preventDefault();
+
+ let username=document.getElementById("username").value.trim();
+
+ username=username.replace(/^@/,"");
+
+ if(!/^[a-zA-Z0-9_]{5,32}$/.test(username)){
+  alert("Username Telegram tidak valid!");
+  return;
+ }
+
+ const to="abuse@telegram.org";
+ const subject=`Telegram Report - @${username}`;
+
+ const body=`Yth. Tim Telegram,
+
+Saya ingin melaporkan akun atau konten Telegram berikut karena diduga melanggar ketentuan layanan Telegram.
+
+Username: @${username}
+Link akun/konten: https://t.me/${username}
+
+Mohon tim Telegram melakukan pemeriksaan terhadap laporan ini. Apabila terbukti melanggar kebijakan Telegram, saya meminta agar akun atau konten tersebut ditindaklanjuti sesuai prosedur.
+
+Saya berharap laporan ini dapat ditinjau secepatnya.
+
+Terima kasih atas perhatian dan tindak lanjut tim Telegram.
+
+Hormat saya,
+Pelapor`;
+
+ const url="https://mail.google.com/mail/?view=cm&fs=1"+
+ "&to="+encodeURIComponent(to)+
+ "&su="+encodeURIComponent(subject)+
+ "&body="+encodeURIComponent(body);
+
+ window.open(url,"_blank");
+});
+</script>
+</body>
+</html>
